@@ -357,6 +357,11 @@ def post_pending_comments(yt, state: dict) -> None:
 
 
 def main() -> int:
+    needed = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "DRIVE_FOLDER_ID"]
+    missing = [k for k in needed if not os.environ.get(k)]
+    if missing:
+        print("Setup not finished, skipping. Missing secrets: " + ", ".join(missing) + " (see SETUP.md)")
+        return 0
     folder_id = os.environ["DRIVE_FOLDER_ID"]
     audit_ok = os.environ.get("AUDIT_APPROVED", "false").lower() == "true"
     now_utc = dt.datetime.now(dt.timezone.utc)
