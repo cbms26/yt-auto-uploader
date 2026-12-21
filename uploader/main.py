@@ -367,6 +367,12 @@ def main() -> int:
     now_utc = dt.datetime.now(dt.timezone.utc)
     state = load_state()
     yt, drive = google_services()
+    me = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    print("Connected to YouTube channel: " + (me[0]["snippet"]["title"] if me else "NONE"))
+    expected = os.environ.get("EXPECTED_CHANNEL", "CBMS works")
+    if not me or me[0]["snippet"]["title"].strip().lower() != expected.lower():
+        print(f"Wrong channel (expected '{expected}'). Re-run get_token.py and pick the right account.")
+        return 1
 
     post_pending_comments(yt, state)
     save_state(state)
