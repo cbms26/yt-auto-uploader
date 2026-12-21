@@ -21,13 +21,17 @@ You do these steps because they need your Google and GitHub logins.
 1. **Clients > Create client** > Application type **Desktop app** > name `uploader-desktop`.
 2. Download the JSON. Keep it out of the repo (it's in `.gitignore`).
 
-## 4. Get the refresh token (on your PC)
+## 4. Get the refresh tokens (on your PC) - two sign-ins
+A YouTube brand account has no Google Drive, so YouTube and Drive are signed in separately.
 ```
 pip install google-auth-oauthlib
-python uploader/get_token.py C:\path\to\client_secret.json
+python uploader/get_token.py youtube C:\path\to\client_secret_xxx.json
 ```
-Sign in, pick the **CBMS works** channel, click through the "unverified" warning, allow.
-It prints three values.
+Pick **WC26 Predicted** (CBMS works' brand account), click Advanced > Go to app, allow.
+```
+python uploader/get_token.py drive C:\path\to\client_secret_xxx.json
+```
+Pick your **personal account** (owner of the Drive folder), allow.
 
 ## 5. Drive folder ID
 Open `stickman-channel-uploads` in drive.google.com. The ID is the last part of the URL:
@@ -35,7 +39,7 @@ Open `stickman-channel-uploads` in drive.google.com. The ID is the last part of 
 
 ## 6. GitHub secrets and variable
 Repo > **Settings > Secrets and variables > Actions**:
-- Secrets: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `DRIVE_FOLDER_ID`
+- Secrets: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN`, `DRIVE_REFRESH_TOKEN`, `DRIVE_FOLDER_ID`
 - Variables tab: `AUDIT_APPROVED` = `false` (change to `true` once YouTube approves the audit)
 
 ## 7. GitHub Pages (privacy page for the audit)

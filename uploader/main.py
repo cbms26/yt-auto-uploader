@@ -32,11 +32,11 @@ DEFAULT_FULL_TIME = os.environ.get("DEFAULT_FULL_TIME", "10:00")
 DEFAULT_SHORT_DELAY_MIN = int(os.environ.get("DEFAULT_SHORT_DELAY_MIN", "150"))
 MIN_LEAD_HOURS = 3  # leave time for YouTube processing before going public
 
-SCOPES = [
+YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
-    "https://www.googleapis.com/auth/drive.readonly",
 ]
+DRIVE_SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 
 DEFAULT_CREDIT = "🎙️ Voiceover, music & sound effects: ElevenLabs (elevenlabs.io)"
 CATEGORY_FILM_ANIMATION = "1"
@@ -125,19 +125,23 @@ def validate_spec(spec: dict) -> list[str]:
 # ---------------------------------------------------------------- Google calls
 
 def google_services():
+    """Two logins: YouTube as the CBMS works brand account, Drive as the personal account
+    (brand accounts have no Google Drive)."""
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
-    creds = Credentials(
-        token=None,
-        refresh_token=os.environ["GOOGLE_REFRESH_TOKEN"],
-        client_id=os.environ["GOOGLE_CLIENT_ID"],
-        client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
-        token_uri="https://oauth2.googleapis.com/token",
-        scopes=SCOPES,
-    )
-    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
-    drive = build("drive", "v3", credentials=creds, cache_discovery=False)
+    def creds(token_env: str, scopes: list[str]):
+        return Credentials(
+            token=None,
+            refresh_token=os.environ[token_env],
+            client_id=os.environ["GOOGLE_CLIENT_ID"],
+            client_secret=os.environ["GOOGLE_CLIENT_SECRET"],
+            token_uri="https://oauth2.googleapis.com/token",
+            scopes=scopes,
+        )
+
+    yt = build("youtube", "v3", credentials=creds("YOUTUBE_REFRESH_TOKEN", YT_SCOPES), cache_discovery=False)
+    drive = build("drive", "v3", credentials=creds("DRIVE_REFRESH_TOKEN", DRIVE_SCOPES), cache_discovery=False)
     return yt, drive
 
 
@@ -357,7 +361,7 @@ def post_pending_comments(yt, state: dict) -> None:
 
 
 def main() -> int:
-    needed = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "DRIVE_FOLDER_ID"]
+    needed = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN", "DRIVE_REFRESH_TOKEN", "DRIVE_FOLDER_ID"]
     missing = [k for k in needed if not os.environ.get(k)]
     if missing:
         print("Setup not finished, skipping. Missing secrets: " + ", ".join(missing) + " (see SETUP.md)")
