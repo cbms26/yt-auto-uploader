@@ -1,0 +1,28 @@
+{
+  "ready": true,
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "language": "en",
+  "category_id": "1",
+  "playlist": "Stickman Episodes",
+  "playlist_description": "Every stickman episode in order. Start from episode 1!",
+  "credit_line": "🎙️ Voiceover, music & sound effects: ElevenLabs (elevenlabs.io)",
+  "schedule": {
+    "full_local": "auto",
+    "short_delay_minutes": 150
+  },
+  "full": {
+    "file": "desktop-returns-LOCKED.mp4",
+    "thumbnail": "desktop-returns-thumbnail-LOCKED.png",
+    "title": "The Last 1% - Stickman vs. Glitch",
+    "description": "Something on this desktop is eating the battery, and there's only 1% left.\nCan four stickman friends plug it back in before the screen goes dark?\n\nWhen a strange icon starts leaking blocks, a green stickman in a red bandana gets pulled inside. His friends Blue, Yellow and Pink jump in to help, and the chase is on: through windows, down a scroll bar and into the recycle bin, all to get the power back.\n\n0:00 The Leak\n1:01 Inside the Icon\n1:40 The Chase\n2:12 The Recycle Bin\n2:42 Full Power\n\n#stickman #animation #stickfigure #cartoon #stickmananimation",
+    "tags": ["stickman", "stickman animation", "stick figure animation", "stickman vs computer", "stickman vs glitch", "animated short", "funny stickman", "stickman fight", "desktop animation", "2d animation"],
+    "pinned_comment": "Blue, Yellow, Pink or Green: who saved the day? 💙💛💗💚 And did you spot what fell out of the icon at the very end?"
+  },
+  "short": {
+    "file": "desktop-returns-short-LOCKED.mp4",
+    "title": "Who's Stealing His Battery?",
+    "description": "His battery keeps dropping, and the clue is hiding in one strange icon. Full story on my channel! 💚\n\n#Shorts #stickman #animation #stickfigure #cartoon",
+    "pinned_comment": "What do you think is hiding inside that icon? 👀 Find out in the full video: \"The Last 1% - Stickman vs. Glitch\" on my channel!"
+  }
+}

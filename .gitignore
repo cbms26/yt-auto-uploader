@@ -1,0 +1,7 @@
+client_secret*.json
+*.token
+.env
+__pycache__/
+*.mp4
+*.png
+!docs/*.png
