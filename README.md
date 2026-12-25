@@ -11,7 +11,7 @@ posts comments when public → opens an issue with the 3 Studio-only steps.
 | Upload full video + Short | ✅ |
 | Title, description (+ chapters, credit line), tags, category, language | ✅ |
 | Made for kids, AI label | ✅ (from upload.json) |
-| Schedule: full 10:00 Brisbane, Short +2.5 h, one episode per day | ✅ |
+| Schedule: full 10:00 Brisbane, Short +2.5 h, 4 days between episodes (`EPISODE_GAP_DAYS`) | ✅ |
 | Thumbnail, playlist | ✅ |
 | Short description links to the full video | ✅ |
 | Comments posted when public | ✅ |

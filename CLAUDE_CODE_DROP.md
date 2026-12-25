@@ -19,7 +19,7 @@ When the user has locked the full video, Short and thumbnail:
    - Short: title under 50 chars, 1-line description pointing to the full story + `#Shorts` + 3-4 hashtags;
      pinned comment that points to the full video
    - no `<` or `>` characters anywhere in titles/descriptions
-   - `schedule.full_local`: `"auto"` (next free 10:00 Brisbane slot) unless the user picks a time
+   - `schedule.full_local`: `"auto"` (next 10:00 Brisbane slot at least 4 days after the last episode) unless the user picks a time
    - `credit_line`: keep the ElevenLabs line if any ElevenLabs audio is used
 4. Tell the user the episode is queued. The uploader picks it up within 30 minutes.
 

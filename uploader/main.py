@@ -31,6 +31,7 @@ TZ = ZoneInfo(os.environ.get("CHANNEL_TZ", "Australia/Brisbane"))
 DEFAULT_FULL_TIME = os.environ.get("DEFAULT_FULL_TIME", "10:00")
 DEFAULT_SHORT_DELAY_MIN = int(os.environ.get("DEFAULT_SHORT_DELAY_MIN", "150"))
 MIN_LEAD_HOURS = 3  # leave time for YouTube processing before going public
+EPISODE_GAP_DAYS = int(os.environ.get("EPISODE_GAP_DAYS", "4"))  # days between episodes
 
 YT_SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -59,14 +60,21 @@ def save_state(state: dict, path: Path | None = None) -> None:
 
 
 def next_publish_slot(now_utc: dt.datetime, hhmm: str = DEFAULT_FULL_TIME,
-                      taken: list[dt.datetime] | None = None) -> dt.datetime:
-    """Next HH:MM local time that is at least MIN_LEAD_HOURS away and not already used
-    by another scheduled episode (one episode per day keeps them from competing)."""
-    taken_dates = {t.astimezone(TZ).date() for t in (taken or [])}
+                      taken: list[dt.datetime] | None = None,
+                      gap_days: int | None = None) -> dt.datetime:
+    """Next HH:MM local time that is at least MIN_LEAD_HOURS away and at least
+    EPISODE_GAP_DAYS after the latest already-scheduled episode, so episodes never
+    compete with each other in the Shorts feed."""
+    gap = EPISODE_GAP_DAYS if gap_days is None else gap_days
     hour, minute = map(int, hhmm.split(":"))
     local_now = now_utc.astimezone(TZ)
     candidate = local_now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    while (candidate - local_now) < dt.timedelta(hours=MIN_LEAD_HOURS) or candidate.date() in taken_dates:
+    if taken:
+        latest = max(t.astimezone(TZ) for t in taken).date()
+        earliest = latest + dt.timedelta(days=gap)
+        if candidate.date() < earliest:
+            candidate = candidate.replace(year=earliest.year, month=earliest.month, day=earliest.day)
+    while (candidate - local_now) < dt.timedelta(hours=MIN_LEAD_HOURS):
         candidate += dt.timedelta(days=1)
     return candidate.astimezone(dt.timezone.utc)
 
